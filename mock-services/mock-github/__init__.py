@@ -1,0 +1,3 @@
+"""
+Mock GitHub package initialization.
+"""

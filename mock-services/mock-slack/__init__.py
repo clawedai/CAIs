@@ -1,0 +1,3 @@
+"""
+Mock Slack package initialization.
+"""

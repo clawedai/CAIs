@@ -1,0 +1,3 @@
+"""
+Red Agent package initialization.
+"""

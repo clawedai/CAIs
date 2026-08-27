@@ -1,0 +1,3 @@
+"""
+Mock Gmail package initialization.
+"""

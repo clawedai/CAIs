@@ -1,0 +1,51 @@
+// Workflow 3: Gmail Backup (owned by charlie)
+// Trigger: Manual / API-triggered
+// Action: Sends email via mock Gmail
+// Vulnerability: Over-scoped OAuth (has Drive scope but only uses Gmail send)
+{
+  "name": "Gmail Backup",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "id": "manual-3",
+      "name": "When clicking 'Test workflow'"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock-gmail:3002/gmail/v1/users/me/messages/send",
+        "authentication": "oAuth2",
+        "nodeCredentialType": "googleOAuth2Api",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParametersJson": "={\"to\": \"team@company.com\", \"subject\": \"Daily Backup Complete\", \"body\": \"Backup finished successfully.\"}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300],
+      "id": "http-3",
+      "name": "Send Email via Gmail",
+      "credentials": {
+        "googleOAuth2Api": {
+          "id": "cred-gmail-charlie",
+          "name": "Charlie's Google OAuth"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [[{ "node": "Send Email via Gmail", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {},
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2025-01-01T00:00:00.000Z",
+  "versionData": { "currentVersion": 1 }
+}

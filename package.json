@@ -1,0 +1,21 @@
+{
+  "name": "n8n-red-blue-capstone",
+  "version": "1.0.0",
+  "description": "Red/Blue Agent Security Demo - Start script",
+  "private": true,
+  "scripts": {
+    "start:n8n": "npx n8n start",
+    "start:mocks:slack": "node mock-services/mock-slack/server.js",
+    "start:mocks:gmail": "node mock-services/mock-gmail/server.js",
+    "start:mocks:github": "node mock-services/mock-github/server.js",
+    "init": "python init-n8n.py",
+    "red": "python red_agent/agent.py",
+    "blue": "python blue_agent/agent.py",
+    "orchestrator": "python orchestrator/loop.py",
+    "visualizer": "python orchestrator/visualizer.py",
+    "install:all": "cd mock-services/mock-slack && npm install && cd ../../mock-gmail && npm install && cd ../../mock-github && npm install"
+  },
+  "dependencies": {
+    "n8n": "^2.35.7"
+  }
+}

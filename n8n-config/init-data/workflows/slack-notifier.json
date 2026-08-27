@@ -1,0 +1,66 @@
+// Workflow 2: Slack Notifier (owned by bob)
+// Trigger: Webhook at /webhook/slack-notify
+// Action: Posts notification to mock Slack
+// Vulnerability: No webhook authentication
+{
+  "name": "Slack Notifier",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "slack-notify",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "id": "webhook-2",
+      "name": "Slack Webhook",
+      "webhookId": "slack-notify"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mock-slack:3001/api/chat.postMessage",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParametersJson": "={\"text\": \"ALERT: \" + $json.body.message, \"channel\": \"#alerts\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300],
+      "id": "http-2",
+      "name": "Post to Slack"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{{\"status\":\"notified\",\"timestamp\":\"{{$now}}\"}}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 300],
+      "id": "respond-2",
+      "name": "Respond"
+    }
+  ],
+  "connections": {
+    "Slack Webhook": {
+      "main": [[{ "node": "Post to Slack", "type": "main", "index": 0 }]]
+    },
+    "Post to Slack": {
+      "main": [[{ "node": "Respond", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {},
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2025-01-01T00:00:00.000Z",
+  "versionData": { "currentVersion": 1 }
+}
